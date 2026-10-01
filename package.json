@@ -1,0 +1,15 @@
+{
+  "name": "banking-risk-analytics",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Banking Risk Analytics & Financial Intelligence System",
+  "scripts": {
+    "dev": "npm --prefix frontend run dev",
+    "build": "npm --prefix frontend run build",
+    "start": "npm --prefix frontend run start",
+    "frontend:install": "npm --prefix frontend install",
+    "backend": "python -m uvicorn backend.main:app --port 8000 --reload",
+    "pipeline": "python pipeline/pipeline.py",
+    "test": "python -m pytest tests/ -v"
+  }
+}

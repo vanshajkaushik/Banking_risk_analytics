@@ -1,0 +1,214 @@
+{
+  "name": "Banking_Risk_Analytics",
+  "compatibilityLevel": 1550,
+  "model": {
+    "culture": "en-US",
+    "dataSources": [
+      {
+        "type": "structured",
+        "name": "PostgreSQL_BankingRisk",
+        "connectionDetails": {
+          "protocol": "postgres",
+          "address": {
+            "server": "localhost:5432",
+            "database": "banking_risk"
+          },
+          "authentication": null
+        }
+      },
+      {
+        "type": "folder",
+        "name": "CSV_DataMarts",
+        "connectionDetails": {
+          "path": "./data/processed/powerbi_export"
+        }
+      }
+    ],
+    "tables": [
+      {
+        "name": "DimCustomer",
+        "source": "dim_customer.csv"
+      },
+      {
+        "name": "DimDate",
+        "source": "dim_date.csv"
+      },
+      {
+        "name": "DimBranch",
+        "source": "dim_branch.csv"
+      },
+      {
+        "name": "DimOccupation",
+        "source": "dim_occupation.csv"
+      },
+      {
+        "name": "DimGeography",
+        "source": "dim_geography.csv"
+      },
+      {
+        "name": "FactLoan",
+        "source": "fact_loan.csv"
+      },
+      {
+        "name": "FactDeposit",
+        "source": "fact_deposit.csv"
+      },
+      {
+        "name": "FactCreditCard",
+        "source": "fact_credit_card.csv"
+      },
+      {
+        "name": "FactTransaction",
+        "source": "fact_transaction.csv"
+      },
+      {
+        "name": "CustomerRiskSummary",
+        "source": "customer_risk_summary.csv"
+      }
+    ],
+    "relationships": [
+      {
+        "name": "Customer_to_Loan",
+        "fromTable": "FactLoan",
+        "fromColumn": "customer_id",
+        "toTable": "DimCustomer",
+        "toColumn": "customer_id"
+      },
+      {
+        "name": "Customer_to_Deposit",
+        "fromTable": "FactDeposit",
+        "fromColumn": "customer_id",
+        "toTable": "DimCustomer",
+        "toColumn": "customer_id"
+      },
+      {
+        "name": "Customer_to_CreditCard",
+        "fromTable": "FactCreditCard",
+        "fromColumn": "customer_id",
+        "toTable": "DimCustomer",
+        "toColumn": "customer_id"
+      },
+      {
+        "name": "Customer_to_Transaction",
+        "fromTable": "FactTransaction",
+        "fromColumn": "customer_id",
+        "toTable": "DimCustomer",
+        "toColumn": "customer_id"
+      },
+      {
+        "name": "Customer_to_RiskSummary",
+        "fromTable": "CustomerRiskSummary",
+        "fromColumn": "customer_id",
+        "toTable": "DimCustomer",
+        "toColumn": "customer_id"
+      },
+      {
+        "name": "Customer_to_Branch",
+        "fromTable": "DimCustomer",
+        "fromColumn": "branch_id",
+        "toTable": "DimBranch",
+        "toColumn": "branch_id"
+      }
+    ],
+    "pages": [
+      {
+        "pageNumber": 1,
+        "title": "Banking Risk Analytics Overview",
+        "kpis": [
+          "Total Customers",
+          "Total Loan Exposure",
+          "Total Outstanding Loan Balance",
+          "Total Deposits",
+          "Total Credit Limit",
+          "High Risk Customer Count",
+          "Loan Default Rate %",
+          "Loan Delinquency Rate %"
+        ],
+        "visuals": [
+          "Risk Distribution Donut",
+          "Loan Exposure by Risk Category Bar",
+          "Credit Utilization Distribution",
+          "Risk by Geography Heatmap"
+        ],
+        "slicers": [
+          "Date Range",
+          "Age Group",
+          "Gender",
+          "Occupation",
+          "Income Band",
+          "Geography Region",
+          "Loan Type",
+          "Risk Category"
+        ]
+      },
+      {
+        "pageNumber": 2,
+        "title": "Customer Risk Segmentation",
+        "visuals": [
+          "Risk Score by Age Group",
+          "Risk vs Income Band",
+          "Risk by Occupation",
+          "Risk vs Credit Utilization Scatter",
+          "Risk vs Debt-To-Income Matrix"
+        ],
+        "slicers": [
+          "Risk Category",
+          "Employment Type",
+          "Education",
+          "Tenure Tier"
+        ]
+      },
+      {
+        "pageNumber": 3,
+        "title": "Loan Risk Analysis",
+        "kpis": [
+          "Total Loan Exposure",
+          "Total Outstanding Loan Balance",
+          "Loan Default Rate %",
+          "Loan Delinquency Rate %",
+          "Average Interest Rate"
+        ],
+        "visuals": [
+          "Loan Exposure by Type Bar",
+          "Default Rate by Loan Type",
+          "Delinquency Aging Buckets (0, 30, 60, 90+ DPD)",
+          "Loan Balance by Risk Category"
+        ],
+        "slicers": [
+          "Loan Type",
+          "Repayment Status",
+          "Interest Rate Tier"
+        ]
+      },
+      {
+        "pageNumber": 4,
+        "title": "Credit Card & Deposit Analysis",
+        "visuals": [
+          "Revolving Credit Exposure & Drawn Balance",
+          "Credit Utilization Stress Tiers",
+          "Payment Status Breakdown (Current vs Late)",
+          "Deposit Balances by Account Type",
+          "Deposit-to-Loan Cushion Buffer"
+        ],
+        "slicers": [
+          "Card Type",
+          "Payment Status",
+          "Deposit Account Type"
+        ]
+      },
+      {
+        "pageNumber": 5,
+        "title": "Customer Risk Profile (Drill-Through)",
+        "type": "DrillThrough",
+        "filterColumn": "DimCustomer[customer_id]",
+        "visuals": [
+          "Customer Demographics Dossier",
+          "Multi-Factor Risk Score Gauge",
+          "Obligation Breakdown (Loans vs Cards)",
+          "Deposit Stability Card",
+          "Recent Transaction History Table"
+        ]
+      }
+    ]
+  }
+}

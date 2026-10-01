@@ -1,0 +1,104 @@
+// ============================================================
+// BANKING RISK ANALYTICS - DAX MEASURES REPOSITORY
+// Microsoft Power BI Model Measures
+// ============================================================
+
+// --- 1. PORTFOLIO VOLUME & EXPOSURE MEASURES ---
+
+Total Customers = 
+DISTINCTCOUNT(DimCustomer[customer_id])
+
+Active Customers = 
+CALCULATE(
+    [Total Customers],
+    DimCustomer[status] = "Active"
+)
+
+Total Loan Exposure = 
+SUM(FactLoan[loan_amount])
+
+Total Outstanding Loan Balance = 
+SUM(FactLoan[outstanding_balance])
+
+Total Deposits = 
+SUM(FactDeposit[balance])
+
+Total Credit Limit = 
+SUM(FactCreditCard[credit_limit])
+
+Total Credit Drawn = 
+SUM(FactCreditCard[current_balance])
+
+Total Monthly Debt Obligations = 
+SUM(CustomerRiskSummary[monthly_debt_obligations])
+
+// --- 2. RISK & DELINQUENCY MEASURES ---
+
+Defaulted Loans Count = 
+CALCULATE(
+    COUNTROWS(FactLoan),
+    FactLoan[default_flag] = 1
+)
+
+Loan Default Rate % = 
+DIVIDE([Defaulted Loans Count], COUNTROWS(FactLoan), 0) * 100
+
+Delinquent Loans Count = 
+CALCULATE(
+    COUNTROWS(FactLoan),
+    FactLoan[days_past_due] > 0
+)
+
+Loan Delinquency Rate % = 
+DIVIDE([Delinquent Loans Count], COUNTROWS(FactLoan), 0) * 100
+
+Defaulted Exposure Amount = 
+CALCULATE(
+    SUM(FactLoan[outstanding_balance]),
+    FactLoan[default_flag] = 1
+)
+
+High Risk Customer Count = 
+CALCULATE(
+    [Total Customers],
+    CustomerRiskSummary[risk_category] IN {"HIGH RISK", "CRITICAL / REVIEW REQUIRED"}
+)
+
+High Risk Customer % = 
+DIVIDE([High Risk Customer Count], [Total Customers], 0) * 100
+
+Average Risk Score = 
+AVERAGE(CustomerRiskSummary[risk_score])
+
+Weighted Average DTI % = 
+DIVIDE(
+    SUM(CustomerRiskSummary[monthly_debt_obligations]),
+    DIVIDE(SUM(DimCustomer[annual_income]), 12, 0),
+    0
+) * 100
+
+Average Credit Utilization % = 
+AVERAGE(FactCreditCard[utilization_ratio])
+
+// --- 3. LIQUIDITY & FINANCIAL RATIOS ---
+
+Deposit-to-Loan Cushion % = 
+DIVIDE([Total Deposits], [Total Outstanding Loan Balance], 0) * 100
+
+Average Loan Size = 
+AVERAGE(FactLoan[loan_amount])
+
+Average Interest Rate = 
+AVERAGE(FactLoan[interest_rate])
+
+Deposit Growth % = 
+VAR CurrentDeposits = [Total Deposits]
+VAR PriorQuarterDeposits = CALCULATE([Total Deposits], DATEADD(DimDate[full_date], -1, QUARTER))
+RETURN
+DIVIDE(CurrentDeposits - PriorQuarterDeposits, PriorQuarterDeposits, 0) * 100
+
+Loan Exposure Growth % = 
+VAR CurrentLoans = [Total Outstanding Loan Balance]
+VAR PriorQuarterLoans = CALCULATE([Total Outstanding Loan Balance], DATEADD(DimDate[full_date], -1, QUARTER))
+RETURN
+DIVIDE(CurrentLoans - PriorQuarterLoans, PriorQuarterLoans, 0) * 100
