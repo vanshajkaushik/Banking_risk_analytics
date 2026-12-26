@@ -223,5 +223,5 @@ def get_demographic_patterns(db: Session = Depends(get_db)):
 
 @router.get("/time-reduction")
 def get_time_reduction_analysis():
-    """Automated reporting workflow analysis and 60% time reduction benchmark."""
+    """Estimated time saved by the automated reporting workflow."""
     return calculate_time_reduction_metrics()

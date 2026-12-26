@@ -1,6 +1,6 @@
 """
 Banking Risk Analytics - Automated Reporting Engine
-Prepares standardized analytical data marts and quantifies the 60% manual analysis time reduction.
+Prepares analytical data marts and estimates the time saved over a manual workflow.
 """
 from datetime import datetime
 from pathlib import Path
@@ -11,13 +11,15 @@ from backend.models.database import engine
 
 def calculate_time_reduction_metrics() -> Dict[str, Any]:
     """
-    Quantifies the business efficiency gains achieved by transitioning from
-    a manual Excel-based risk assessment workflow to the automated Python/SQL/Power BI architecture.
+    Estimates the time saved by moving from a manual Excel-based risk assessment
+    workflow to the automated Python/SQL/Power BI pipeline.
+
+    The stage timings below are assumptions for illustration, not measurements.
     
     Formula:
         Time Reduction % = ((Old Analysis Time - New Analysis Time) / Old Analysis Time) * 100
     """
-    # Industry benchmark metrics for a 10,000+ customer risk reporting cycle (in minutes)
+    # Assumed timings for a 10,000+ customer risk reporting cycle (in minutes)
     old_workflow = {
         "data_collection_consolidation_min": 60,   # Manual CSV export and workbook copying
         "vlookup_deduplication_min": 45,          # Manual duplicate search and formula matching
@@ -41,8 +43,7 @@ def calculate_time_reduction_metrics() -> Dict[str, Any]:
     reduction_pct = round(((old_total - new_total) / old_total) * 100.0, 1)
     
     return {
-        "claimed_resume_reduction_pct": 60.0,
-        "empirical_time_reduction_pct": reduction_pct,
+        "estimated_time_reduction_pct": reduction_pct,
         "old_manual_cycle_hours": round(old_total / 60.0, 2),
         "new_automated_cycle_hours": round(new_total / 60.0, 2),
         "hours_saved_per_reporting_cycle": round(time_saved_min / 60.0, 2),

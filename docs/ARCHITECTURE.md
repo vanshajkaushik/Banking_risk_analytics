@@ -39,7 +39,7 @@ The Banking Risk Analytics & Financial Intelligence System is an enterprise data
 - **Cleaning & Deduplication (`pipeline/cleaning/`)**: Vectorized string normalization, casing standardization, regex sanitization, and primary-key deduplication.
 - **Risk Feature Engineering (`pipeline/risk/`)**: Multi-factor non-linear risk engine calculating DTI, credit utilization, delinquency severity, and liquidity cushions.
 - **Database Loader (`pipeline/database/`)**: Bulk chunk loading into relational tables with transaction rollback safety.
-- **Reporting Automation (`pipeline/reporting/`)**: Star-schema mart preparation and empirical measurement of the 60% manual analysis time reduction.
+- **Reporting Automation (`pipeline/reporting/`)**: Star-schema mart preparation and an estimate of the time saved over a manual workflow.
 
 ### 2.2 Relational Storage & Analytical SQL Layer (`sql/`)
 - **Star Schema Relational Design**: Dimensions (`DimCustomer`, `DimBranch`, `DimOccupation`, `DimGeography`, `DimDate`) and Facts (`FactLoan`, `FactDeposit`, `FactCreditCard`, `FactTransaction`).

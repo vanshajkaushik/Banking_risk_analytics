@@ -21,14 +21,14 @@ export default function PowerBIShowcasePage() {
     <div className="flex-1 flex flex-col h-screen overflow-y-auto">
       <Header
         title="Microsoft Power BI Risk Analytics & BI Center"
-        subtitle="Executive reporting architecture, DAX measure repository, and 60% automated time reduction analysis"
+        subtitle="Executive reporting architecture, DAX measure repository, and estimated time savings"
       />
 
       <main className="flex-1 p-8 space-y-6 max-w-7xl mx-auto w-full">
         {/* Navigation Tabs */}
         <div className="flex items-center gap-2 border-b border-slate-200 pb-2">
           {[
-            { id: 'automation', label: '60% Time Reduction Benchmark', icon: Zap },
+            { id: 'automation', label: 'Estimated Time Savings', icon: Zap },
             { id: 'pages', label: '5-Page Power BI Report Suite', icon: BarChart3 },
             { id: 'dax', label: 'Enterprise DAX Measures', icon: BookOpen },
             { id: 'model', label: 'Star Schema Data Model', icon: Layers },
@@ -59,17 +59,17 @@ export default function PowerBIShowcasePage() {
             <div className="bg-gradient-to-r from-sky-900 to-indigo-950 text-white rounded-2xl p-6 shadow-md border border-slate-800">
               <div className="flex items-center justify-between mb-3">
                 <span className="text-xs text-sky-400 font-bold uppercase tracking-wider">
-                  Resume Claim Validation & Empirical Methodology
+                  Estimated Time Savings
                 </span>
                 <span className="text-xs bg-sky-500/20 text-sky-300 border border-sky-400/30 px-3 py-1 rounded-full font-mono font-bold">
-                  Documented 60%+ Efficiency Gain
+                  Based on assumed timings
                 </span>
               </div>
               <h3 className="text-xl font-bold tracking-tight text-white mb-2">
                 Automating Repetitive Analysis Workflows (Python + SQL + Power BI)
               </h3>
               <p className="text-xs text-slate-300 leading-relaxed max-w-3xl">
-                The banking analytics platform transitions manual risk reporting from fragile multi-sheet Excel spreadsheets to a reproducible, automated pipeline. The 60% time reduction benchmark is empirically measured across the full five-stage reporting lifecycle.
+                The banking analytics platform transitions manual risk reporting from fragile multi-sheet Excel spreadsheets to a reproducible, automated pipeline. The timings below are assumptions for each of the five reporting stages, not measurements.
               </p>
 
               {/* Formula Callout */}
